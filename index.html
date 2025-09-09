@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>MeetKa - Знакомства в Каарсте за 10 минут</title>
+    <meta name="description" content="MeetKa находит людей в радиусе 10 км, готовых встретиться прямо сейчас. Скачай приложение и знакомься в Каарсте!">
+    <meta name="keywords" content="знакомства, Каарст, встречи, приложение, геолокация">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="MeetKa - Знакомства в Каарсте за 10 минут">
+    <meta property="og:description" content="MeetKa находит людей в радиусе 10 км, готовых встретиться прямо сейчас">
+    
+    <!-- Twitter -->
+    <meta name="twitter:title" content="MeetKa - Знакомства в Каарсте за 10 минут">
+    <meta name="twitter:description" content="MeetKa находит людей в радиусе 10 км, готовых встретиться прямо сейчас">
+
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react@18/umd/react.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://resource.trickle.so/vendor_lib/unpkg/lucide-static@0.516.0/font/lucide.css" rel="stylesheet">
+
+    <style type="text/tailwindcss">
+    @layer theme {
+        :root {
+            --primary-color: #8b5cf6;
+            --secondary-color: #06d6a0;
+            --accent-color: #f72585;
+            --bg-gradient-start: #0f0f23;
+            --bg-gradient-end: #1a1a2e;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --border-radius: 16px;
+        }
+    }
+
+    @layer base {
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    }
+
+    @layer components {
+        .btn-primary {
+            @apply bg-[var(--primary-color)] hover:bg-opacity-90 text-white px-6 py-3 rounded-lg font-medium transition-all duration-300 transform hover:scale-105 hover:shadow-lg;
+        }
+        
+        .btn-secondary {
+            @apply bg-[var(--secondary-color)] hover:bg-opacity-90 text-white px-6 py-3 rounded-lg font-medium transition-all duration-300 transform hover:scale-105 hover:shadow-lg;
+        }
+        
+        .card {
+            @apply bg-white bg-opacity-10 backdrop-blur-lg rounded-[var(--border-radius)] border border-white border-opacity-20 p-6 hover:bg-opacity-20 transition-all duration-300;
+        }
+        
+        .section-padding {
+            @apply py-16 px-4 sm:px-6 lg:px-8;
+        }
+        
+        .container-max {
+            @apply max-w-7xl mx-auto;
+        }
+        
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-8px) rotate(1deg); }
+            75% { transform: translateY(-12px) rotate(-1deg); }
+        }
+        
+        .animate-pulse-glow {
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { 
+                box-shadow: 0 0 30px rgba(139, 92, 246, 0.4),
+                           0 0 60px rgba(139, 92, 246, 0.2);
+            }
+            50% { 
+                box-shadow: 0 0 50px rgba(139, 92, 246, 0.6),
+                           0 0 100px rgba(139, 92, 246, 0.3);
+            }
+        }
+        
+        .animate-gradient {
+            background-size: 400% 400%;
+            animation: gradient 8s ease infinite;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    }
+
+    @layer utilities {
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+    }
+    </style>
+
+    <div id="root"></div>
+    
+    <script type="text/babel" src="data/translations.js"></script>
+    <script type="text/babel" src="components/LanguageSwitcher.js"></script>
+    <script type="text/babel" src="components/Header.js"></script>
+    <script type="text/babel" src="components/Hero.js"></script>
+    <script type="text/babel" src="components/HowItWorks.js"></script>
+    <script type="text/babel" src="components/Reviews.js"></script>
+    <script type="text/babel" src="components/FAQ.js"></script>
+    <script type="text/babel" src="components/Contact.js"></script>
+    <script type="text/babel" src="components/Footer.js"></script>
+    <script type="text/babel" src="app.js"></script>
+</head>
+<body>
+</body>
+</html>
